@@ -1,0 +1,85 @@
+<ContentPage x:Class="MauiDataBase_APP_non_example.DetailPage"
+             xmlns:viewmodel="clr-namespace:MauiDataBase_APP_non_example.ViewModels"
+             xmlns:model="clr-namespace:MauiDataBase_APP_non_example"
+             x:DataType="viewmodel:DetailViewModel"
+             Title="Achievement Details">
+    <VerticalStackLayout>
+        <Label 
+            Text="{Binding Text}"
+            FontSize="32"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        
+        <Button Text="Go Back"
+                Command="{Binding GoBackCommand}"/>
+
+        <Label
+            Text="Genre:"
+            FontSize="24"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Label
+            Text="{Binding CurrentGenre}"
+            FontSize="18"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Grid RowDefinitions="100, Auto, *"
+              ColumnDefinitions=".75*, .25*"
+              Padding="10"
+              RowSpacing="10"
+              ColumnSpacing="10">
+            
+            <Entry Placeholder="Enter Genre/Upadte Genre:"
+                   Text="{Binding GenreText}"
+                   Grid.Row="1"/>
+
+            <Button Text="Add"
+                    Command="{Binding AddCommand}"
+                    Grid.Row="1"
+                    Grid.Column="1"/>
+
+            <Entry Placeholder="Enter Value of Achievement: example: 9.5."
+                   Text="{Binding ValueText}"
+                   Grid.Row="2"/>
+
+            <Button Text="Add"
+                    Command="{Binding AddCommand}"
+                    Grid.Row="2"
+                    Grid.Column="1"/>
+        </Grid>
+
+        <!--<Grid RowDefinitions="100, Auto, *"
+              ColumnDefinitions=".75*, .25*"
+              Padding="10"
+              RowSpacing="10"
+              ColumnSpacing="10">
+
+            <CollectionView Grid.Row="2" Grid.ColumnSpan="2"
+                ItemsSource="{Binding Genre}"
+                SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                   BackgroundColor="Red"
+                                   Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:DetailViewModel}}, Path=DeleteCommand}"
+                                   CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Padding="0, 5">
+                                <Border>
+                                    <Label Text="{Binding .}"
+                                FontSize="32"/>
+                                </Border>
+                            </Grid>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>-->
+    </VerticalStackLayout>
+</ContentPage>
