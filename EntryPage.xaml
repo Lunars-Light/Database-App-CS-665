@@ -1,0 +1,25 @@
+<ContentPage x:Class="MauiDataBase_APP_non_example.EntryPage"
+             xmlns:viewmodel="clr-namespace:MauiDataBase_APP_non_example.ViewModels"
+             xmlns:model="clr-namespace:MauiDataBase_APP_non_example"
+             x:DataType="viewmodel:EntryViewModel"
+             Title="EntryPage">
+    <VerticalStackLayout>
+        <Label 
+            Text="Welcome to Achievment Tracker APP!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Entry Placeholder="Enter your User ID (6 characters):"
+               Text="{Binding UserID}"
+               Grid.Row="1"/>
+        
+        <Button Text="Enter"
+                Command="{Binding AddCommand}"
+                Grid.Row="1"
+                Grid.Column="2"/>
+
+        <Entry Placeholder="Enter your Nickname (Optional):"
+               Text="{Binding UserNickname}"
+               Grid.Row="2"/>
+    </VerticalStackLayout>
+</ContentPage>

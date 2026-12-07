@@ -20,8 +20,11 @@ namespace MauiDataBase_APP_non_example
 
             builder.Services.AddSingleton<SQLiteDatabaseContents>();
 
-            builder.Services.AddSingleton<MainPage>();
-            builder.Services.AddSingleton<MainViewModel>();
+            builder.Services.AddTransient<EntryPage>();
+            builder.Services.AddTransient<EntryViewModel>();
+
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<MainViewModel>();
 
             builder.Services.AddTransient<DetailPage>();
             builder.Services.AddTransient<DetailViewModel>();

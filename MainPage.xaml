@@ -3,27 +3,53 @@
              xmlns:model="clr-namespace:MauiDataBase_APP_non_example"
              x:DataType="viewmodel:MainViewModel">
 
-    <Grid RowDefinitions="100, Auto, *"
+    <Grid RowDefinitions="50, Auto, Auto, Auto, *"
           ColumnDefinitions=".75*, .25*"
           Padding="10"
           RowSpacing="10"
           ColumnSpacing="10">
           
 
-        <Image Grid.ColumnSpan="2"
+        <!--<Image Grid.ColumnSpan="2"
                Source="dotnet_bot.png"
-               BackgroundColor="Transparent"/>
+               BackgroundColor="Transparent"/>-->
+
+        <Button Text="Go Back"
+                Command="{Binding GoBackCommand}"
+                Grid.Row="0"
+                Grid.Column="1"/>
+        
+        <Label  Text="Total Number Of Achievements:"
+                FontSize="18"
+                Grid.Row="1"
+                Grid.Column="0"/>
+
+        <Label  Text="{Binding NumberText}"
+                FontSize="18"
+                Grid.Row="1"
+                Grid.Column="1"/>
+        
+        <Label Text="Achievement Frequency Per Year:"
+                FontSize="18"
+                Grid.Row="2"
+                Grid.Column="0"/>
+
+        <Label  Text="{Binding FrequencyText}"
+                FontSize="18"
+                Grid.Row="2"
+                Grid.Column="1"/>
 
         <Entry Placeholder="Enter Achievement Name:"
                Text="{Binding Text}"
-               Grid.Row="1"/>
+               Grid.Row="3"
+               Grid.Column="0"/>
 
         <Button Text="Add"
                 Command="{Binding AddCommand}"
-                Grid.Row="1"
+                Grid.Row="3"
                 Grid.Column="1"/>
 
-        <CollectionView Grid.Row="2" Grid.ColumnSpan="2"
+        <CollectionView Grid.Row="4" Grid.ColumnSpan="2"
                         ItemsSource="{Binding Items}"
                         SelectionMode="None">
             <CollectionView.ItemTemplate>
@@ -45,7 +71,7 @@
                                         CommandParameter="{Binding .}"/>
                                 </Border.GestureRecognizers>
                                 <Label Text="{Binding Achievement_name}"
-                                       FontSize="32"/>
+                                       FontSize="28"/>
                             </Border>
                         </Grid>
                     </SwipeView>

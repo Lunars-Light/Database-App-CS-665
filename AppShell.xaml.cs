@@ -7,6 +7,7 @@ namespace MauiDataBase_APP_non_example
             InitializeComponent();
 
             Routing.RegisterRoute(nameof(DetailPage), typeof(DetailPage));
+            Routing.RegisterRoute(nameof(MainPage), typeof(MainPage));
         }
     }
 }

@@ -14,6 +14,7 @@ namespace MauiDataBase_APP_non_example
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+            await ((MainViewModel)BindingContext).RefreshCommand.ExecuteAsync(null);
             await vmp.Refresh();
         }
 

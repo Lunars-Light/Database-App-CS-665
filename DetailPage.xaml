@@ -24,6 +24,30 @@
             FontSize="18"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+        
+        <Label
+            Text="Value:"
+            FontSize="24"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Label
+            Text="{Binding CurrentValue}"
+            FontSize="18"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        
+        <Label
+            Text="Date/Time Achieved:"
+            FontSize="24"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Label
+            Text="{Binding CurrentDate}"
+            FontSize="18"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
 
         <Grid RowDefinitions="100, Auto, *"
               ColumnDefinitions=".75*, .25*"
@@ -36,7 +60,7 @@
                    Grid.Row="1"/>
 
             <Button Text="Add"
-                    Command="{Binding AddCommand}"
+                    Command="{Binding AddGenreCommand}"
                     Grid.Row="1"
                     Grid.Column="1"/>
 
@@ -45,7 +69,7 @@
                    Grid.Row="2"/>
 
             <Button Text="Add"
-                    Command="{Binding AddCommand}"
+                    Command="{Binding AddValueCommand}"
                     Grid.Row="2"
                     Grid.Column="1"/>
         </Grid>
