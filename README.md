@@ -1,2 +1,3 @@
 # Database-App-CS-665
-Not fully Finished.
+Majority Finished.
+Lacking extra stuff.
